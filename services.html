@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | 7 Star Balloon Decoration Gurugram</title>
+  <meta name="description" content="Explore celebration decoration services in Gurugram by 7 Star Balloon Decoration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --pink: #ff3e8a;
+      --purple: #7b2cbf;
+      --orange: #ff7a00;
+      --yellow: #ffd100;
+      --blue: #00bbf9;
+      --ink: #1d1836;
+      --muted: #5a5475;
+      --bg: #fff9fd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(255, 62, 138, 0.12) 0%, transparent 28%),
+        radial-gradient(circle at 90% 24%, rgba(0, 187, 249, 0.14) 0%, transparent 30%),
+        radial-gradient(circle at 80% 66%, rgba(255, 209, 0, 0.13) 0%, transparent 28%),
+        radial-gradient(circle at 15% 88%, rgba(123, 44, 191, 0.1) 0%, transparent 30%);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, .brand-text { font-family: 'Fredoka', sans-serif; line-height: 1.2; }
+    a { text-decoration: none; color: inherit; }
+
+    .balloon-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .bg-balloon {
+      position: absolute;
+      border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+      opacity: 0.2;
+      transition: transform 0.25s ease-out;
+    }
+    .bg-balloon::before {
+      content: ''; position: absolute; top: 16%; left: 20%; width: 24%; height: 30%;
+      border-radius: 50%; background: rgba(255, 255, 255, 0.65); transform: rotate(-25deg);
+    }
+    .b1 { width: 70px; height: 86px; top: 18%; left: 3%; background: radial-gradient(circle at 30% 25%, #ff8fc0, var(--pink)); }
+    .b2 { width: 64px; height: 78px; top: 38%; right: 4%; background: radial-gradient(circle at 30% 25%, #8ce4ff, var(--blue)); }
+    .b3 { width: 78px; height: 94px; top: 72%; left: 3%; background: radial-gradient(circle at 30% 25%, #fff08a, var(--yellow)); }
+
+    .container { width: min(1220px, 92%); margin: 0 auto; position: relative; z-index: 2; }
+
+    /* Fixed Header */
+    .site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 16px 0; transition: all 0.3s ease; }
+    .site-header.scrolled {
+      padding: 10px 0;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(123, 44, 191, 0.12);
+      border-bottom: 1px solid rgba(255, 62, 138, 0.14);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; z-index: 1002; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+      display: grid; place-items: center; color: #fff; font-size: 1.25rem;
+      box-shadow: 0 5px 0 #5a189a, 0 10px 20px rgba(123, 44, 191, 0.3);
+      transform: rotate(-6deg); flex-shrink: 0;
+    }
+    .brand-text {
+      font-size: 1.25rem; font-weight: 700;
+      background: linear-gradient(90deg, var(--purple), var(--pink), var(--orange));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      display: block; font-family: 'Poppins', sans-serif; font-size: 0.7rem;
+      font-weight: 600; color: var(--muted); -webkit-text-fill-color: var(--muted); margin-top: -2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+    .nav-links a { padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 0.94rem; transition: all 0.25s ease; }
+    .nav-links a:hover, .nav-links a.active {
+      background: linear-gradient(135deg, rgba(255, 62, 138, 0.14), rgba(123, 44, 191, 0.14));
+      color: var(--pink); transform: translateY(-2px);
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--pink), var(--orange)) !important;
+      color: #fff !important; box-shadow: 0 4px 0 #c92a6d, 0 10px 20px rgba(255, 62, 138, 0.28);
+      padding: 10px 20px !important;
+    }
+    .hamburger {
+      display: none; width: 44px; height: 44px; border: none; border-radius: 14px;
+      background: #fff; color: var(--purple); font-size: 1.25rem; cursor: pointer;
+      box-shadow: 0 4px 0 #e3d5f5, 0 8px 18px rgba(123, 44, 191, 0.15);
+      z-index: 1002; align-items: center; justify-content: center;
+    }
+
+    /* Page Hero */
+    .page-hero { padding: 124px 0 44px; text-align: center; position: relative; z-index: 2; }
+    .section-tag {
+      display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 0.82rem;
+      font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+      color: var(--purple); background: rgba(123, 44, 191, 0.11); margin-bottom: 12px;
+    }
+    .page-hero h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); margin-bottom: 12px; }
+    .page-hero h1 span {
+      background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .page-hero p { color: var(--muted); max-width: 680px; margin: 0 auto 24px; }
+
+    /* Jump Pills */
+    .quick-jump {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      max-width: 920px; margin: 0 auto;
+    }
+    .jump-pill {
+      padding: 8px 16px; border-radius: 999px; background: #fff; font-size: 0.85rem; font-weight: 600;
+      color: var(--ink); box-shadow: 0 4px 0 #e6daf7, 0 8px 16px rgba(29, 24, 54, 0.06);
+      transition: all 0.22s ease;
+    }
+    .jump-pill:hover { background: var(--pink); color: #fff; transform: translateY(-2px); }
+
+    /* 9 Service Cards Grid */
+    .services-section { padding: 34px 0 80px; position: relative; z-index: 2; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 2px solid #fff;
+      box-shadow: 0 10px 0 rgba(123, 44, 191, 0.11), 0 22px 42px rgba(29, 24, 54, 0.1);
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      scroll-margin-top: 96px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 2px solid #fff;
+      box-shadow: 0 10px 0 rgba(123, 44, 191, 0.11), 0 22px 42px rgba(29, 24, 54, 0.1);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      scroll-margin-top: 96px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px) rotateX(2deg);
+      box-shadow: 0 16px 0 rgba(255, 62, 138, 0.2), 0 30px 54px rgba(123, 44, 191, 0.2);
+    }
+
+    .card-media {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .service-card:hover .card-media img { transform: scale(1.07); }
+
+    .card-zoom-hint {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--purple);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+    .service-card:hover .card-zoom-hint { transform: scale(1.12); background: var(--pink); color: #fff; }
+
+    .card-icon-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.25rem;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2), 0 10px 20px rgba(0, 0, 0, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .c-pink { background: linear-gradient(135deg, #ff3e8a, #ff758f); }
+    .c-purple { background: linear-gradient(135deg, #7b2cbf, #9d4edd); }
+    .c-blue { background: linear-gradient(135deg, #00bbf9, #3a86ff); }
+    .c-orange { background: linear-gradient(135deg, #ff7a00, #ffb703); }
+    .c-teal { background: linear-gradient(135deg, #06d6a0, #118ab2); }
+
+    .card-body {
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h2 { font-size: 1.42rem; margin-bottom: 10px; color: var(--ink); }
+    .card-desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 20px; }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-card {
+      flex: 1;
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-book {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      box-shadow: 0 4px 0 #56168a;
+    }
+    .btn-book:hover { transform: translateY(-2px); }
+
+    .btn-wa {
+      background: #e9fbf0;
+      color: #128c7e;
+      border: 1.5px solid rgba(37, 211, 102, 0.35);
+    }
+    .btn-wa:hover { background: #25d366; color: #fff; }
+
+    /* Custom Banner */
+    .custom-banner {
+      margin-top: 52px;
+      background: linear-gradient(135deg, var(--purple), var(--pink), var(--orange));
+      border-radius: 30px;
+      padding: 40px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 0 rgba(123, 44, 191, 0.25), 0 26px 46px rgba(255, 62, 138, 0.28);
+    }
+
+    .custom-banner h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 6px; }
+    .custom-banner p { color: rgba(255, 255, 255, 0.92); max-width: 600px; }
+
+    .btn-white {
+      background: #fff; color: var(--purple); padding: 14px 28px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-weight: 700;
+      box-shadow: 0 6px 0 rgba(29, 24, 54, 0.2);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s ease;
+    }
+    .btn-white:hover { transform: translateY(-3px); }
+
+    /* Footer */
+    .site-footer {
+      background: linear-gradient(135deg, #1d1836, #32185c);
+      color: #fff; padding: 60px 0 28px; position: relative; z-index: 2;
+      border-top-left-radius: 38px; border-top-right-radius: 38px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1fr; gap: 32px; margin-bottom: 40px; }
+    .footer-brand h3 {
+      font-size: 1.5rem; margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--yellow), var(--pink), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .footer-brand p, .footer-col p, .footer-col a { color: rgba(255, 255, 255, 0.8); font-size: 0.92rem; }
+    .footer-col h4 { font-size: 1.12rem; margin-bottom: 14px; color: var(--yellow); }
+    .footer-links { list-style: none; display: grid; gap: 9px; }
+    .footer-links a:hover { color: var(--pink); }
+    .social-row { display: flex; gap: 12px; margin-top: 8px; }
+    .social-btn {
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+      color: #fff; background: rgba(255, 255, 255, 0.12); transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .social-btn:hover { transform: translateY(-4px); background: var(--pink); }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 20px; text-align: center; font-size: 0.86rem; color: rgba(255, 255, 255, 0.68); }
+
+    .floating-actions {
+      position: fixed; right: 22px; bottom: 22px; z-index: 1100;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+    }
+    .call-float, .whatsapp-float {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 20px; border-radius: 999px;
+      color: #fff; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.98rem;
+      transition: transform 0.25s ease;
+    }
+    .call-float {
+      background: linear-gradient(135deg, #3a86ff, #7b2cbf);
+      box-shadow: 0 6px 0 #461775, 0 16px 30px rgba(58, 134, 255, 0.36);
+    }
+    .whatsapp-float {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      box-shadow: 0 6px 0 #0b6659, 0 16px 30px rgba(37, 211, 102, 0.38);
+    }
+    .call-float i, .whatsapp-float i { font-size: 1.35rem; }
+    .call-float:hover, .whatsapp-float:hover { transform: translateY(-4px) scale(1.03); }
+
+    /* Full-Image Service Zoom Lightbox */
+    .svc-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 11, 34, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .svc-lightbox.open { display: flex; animation: lbFade 0.22s ease; }
+    @keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes lbZoom { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .svc-lb-dialog {
+      position: relative;
+      width: min(920px, 100%);
+      background: #1d1836;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      color: #fff;
+      animation: lbZoom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .svc-lb-media {
+      background: #0f0b1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 75vh;
+      min-height: 280px;
+      padding: 12px;
+    }
+
+    .svc-lb-media img {
+      width: auto;
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .svc-lb-info {
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .svc-lb-info h3 { font-size: 1.3rem; color: var(--yellow); margin-bottom: 4px; }
+    .svc-lb-info p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); max-width: 580px; }
+
+    .svc-lb-close, .svc-lb-nav {
+      position: absolute;
+      z-index: 10;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .svc-lb-close { top: 14px; right: 14px; }
+    .svc-lb-nav { top: 44%; transform: translateY(-50%); color: var(--purple); }
+    .svc-lb-prev { left: 14px; }
+    .svc-lb-next { right: 14px; }
+
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        position: fixed; top: 76px; left: 4%; right: 4%;
+        background: rgba(255, 255, 255, 0.98); flex-direction: column;
+        padding: 20px; border-radius: 24px; box-shadow: 0 20px 44px rgba(29, 24, 54, 0.2);
+        opacity: 0; pointer-events: none; transform: translateY(-14px); transition: all 0.28s ease;
+      }
+      .nav-links.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .nav-links li, .nav-links a { width: 100%; text-align: center; display: block; }
+    }
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .custom-banner { padding: 28px; }
+      .floating-actions { right: 14px; bottom: 14px; gap: 10px; }
+      .call-float, .whatsapp-float { padding: 11px 16px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="balloon-bg" aria-hidden="true">
+    <div class="bg-balloon b1"></div>
+    <div class="bg-balloon b2"></div>
+    <div class="bg-balloon b3"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="brand-logo"><i class="fas fa-star"></i></div>
+        <div>
+          <span class="brand-text">7 Star Balloon Decoration</span>
+          <span class="brand-sub">Gurugram's Celebration Experts</span>
+        </div>
+      </a>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="our-work.html">Our Work</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html" class="nav-cta"><i class="fas fa-sparkles"></i> Book Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-tag">Our Services</span>
+        <h1>Our Complete <span>Event &amp; Decor Services</span></h1>
+        <p>Creative on-site event styling and custom color themes anywhere in Gurugram—crafted to match your occasion and venue.</p>
+
+        <div class="quick-jump">
+          <a href="#birthday" class="jump-pill">Birthday Parties</a>
+          <a href="#anniversary" class="jump-pill">Anniversaries</a>
+          <a href="#baby-shower" class="jump-pill">Baby Showers</a>
+          <a href="#theme" class="jump-pill">Theme Decorations</a>
+          <a href="#event-setup" class="jump-pill">Event Setup</a>
+          <a href="#bouquets" class="jump-pill">Balloon Bouquets</a>
+          <a href="#corporate" class="jump-pill">Corporate Events</a>
+          <a href="#bride-to-be" class="jump-pill">Bride to Be</a>
+          <a href="#groom-to-be" class="jump-pill">Groom to Be</a>
+          <a href="#first-night" class="jump-pill">First Night</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section">
+      <div class="container">
+        <div class="services-grid">
+
+          <!-- 1. Birthday Parties -->
+          <article class="service-card" id="birthday">
+            <div class="card-media">
+              <img src="service-birthday-parties.webp" alt="Birthday Parties decoration setup" />
+              <div class="card-icon-badge c-pink"><i class="fas fa-cake-candles"></i></div>
+            </div>
+            <div class="card-body">
+              <h2>1. Birthday Parties</h2>
+              <p class="card-desc">From cozy home surprises to milestone 1st, 18th, 25th, and 50th birthdays, we design joyful spaces tailored for kids, teens, and adults across Gurugram.</p>
+              <div class="card-actions">
+                <a href="contact.html" class="btn-card btn-book">Book Now</a>
+                <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20to%20inquire%20about%20Birthday%20Party%20decoration." target="_blank" rel="noopener noreferrer" class="btn-card btn-wa"><i class="fab fa-whatsapp"></i> Chat</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Anniversaries -->
+          <article class="service-card" id="anniversary">
+            <div class="card-media">
+              <img src="service-anniversaries.webp" alt="Anniversaries celebration decoration" />
+              <div class="card-icon-badge c-orange"><i class="fas fa-champagne-glasses"></i></div>
+            </div>
+            <div class="card-body">
+              <h2>2. Anniversaries</h2>
+              <p class="card-desc">Celebrate years of togetherness with warm, romantic, and elegant celebration styling crafted for intimate surprises, home dinners, and grand jubilees.</p>
+              <div class="card-actions">
+                <a href="contact.html" class="btn-card btn-book">Book Now</a>
+                <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20to%20inquire%20about%20Anniversary%20decoration." target="_blank" rel="noopener noreferrer" class="btn-card btn-wa"><i class="fab fa-whatsapp"></i> Chat</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Baby Showers -->
+          <article class="service-card" id="baby-shower">
+            <div class="card-media">
+              <img src="service-baby-showers.webp" alt="Baby Showers celebration decoration" />
+              <div class="card-icon-badge c-blue"><i class="fas fa-baby-carriage"></i></div>
+            </div>
+            <div class="card-body">
+              <h2>3. Baby Showers</h2>
+              <p class="card-desc">Soft pastel styling, adorable character accents, and warm welcoming setups designed to make your baby shower and welcome-home celebration extra special.</p>
+              <div class="card-actions">
+                <a href="contact.html" class="btn-card btn-book">Book Now</a>
+                <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20to%20inquire%20about%20Baby%20Shower%20decoration." target="_blank" rel="noopener noreferrer" class="btn-card btn-wa"><i class="fab fa-whatsapp"></i> Chat</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Theme Decorations -->
+          <article class="service-card" id="theme">
+            <div class="card-media">
+              <img src="service-theme-decorations.webp" alt="Theme Decorations setup" />
+              <div class="card-icon-badge c-purple"><i class="fas fa-wand-magic-sparkles"></i></div>
+            </div>
+            <div class="card-body">
+              <h2>4. Theme Decorations</h2>
+              <p class="card-desc">Immersive custom themes—Jungle Safari, Unicorn, Outer Space, Princess, Superhero, or Sports—thoughtfully styled to bring your dream concept to life.</p>
+              <div class="card-actions">
+                <a href="contact.html" class="btn-card btn-book">Book Now</a>
+                <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20to%20inquire%20about%20Theme%20Decoration." target="_blank" rel="noopener noreferrer" class="btn-card btn-wa"><i class="fab fa-whatsapp"></i> Chat</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Event Setup -->
+          <article class="service-card" id="event-setup">
+            <div class="card-media">
+              <img src="service-event-setup.webp" alt="Event Setup stage and celebration styling" />
+              <div class="card-icon-badge c-teal"><i class="fas fa-archway"></i></div>
+            </div>
+            <div class="card-body">
+              <h2>5. Event Setup</h2>
+              <p class="card-desc">End-to-end venue styling for residences, offices, lawns, and banquets—covering entrances, main stages, photo corners, and ambient lighting.</p>
+              <div class="card-actions">
+                <a href="contact.html" class="btn-card btn-book">Book Now</a>
+                <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20to%20inquire%20about%20Event%20Setup." target="_blank" rel="noopener noreferrer" class="btn-card btn-wa"><i class="fab fa-whatsapp"></i> Chat</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Balloon Bouquets -->
+          <article class="service-card" id="bouquets">
+            <div class="card-media">
+              <img src="service-balloon-bouquets.webp" alt="Balloon Bouquets gift delivery Gurugram" />
+              <div class="card-icon-badge c-pink"><i class="fas fa-gift"></i></div>
+            </div>
+            <div class="card-body">
+              <h2>6. Balloon Bouquets</h2>
+              <p class="card-desc">Thoughtfully arranged celebratory bouquets personalized with custom colors and heartfelt wishes—ready for doorstep gifting across Gurugram.</p>
+              <div class="card-actions">
+                <a href="contact.html" class="btn-card btn-book">Book Now</a>
+                <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20to%20inquire%20about%20Balloon%20Bouquets." target="_blank" rel="noopener noreferrer" class="btn-card btn-wa"><i class="fab fa-whatsapp"></i> Chat</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Corporate Events -->
+          <article class="service-card" id="corporate">
+            <div class="card-media">
+              <img src="corporate-decoration.webp" alt="Corporate Events grand ballroom stage decoration" />
+              <div class="card-icon-badge c-blue"><i class="fas fa-building"></i></div>
+            </div>
+            <div class="card-body">
+              <h2>7. Corporate Events</h2>
+              <p class="card-desc">Brand-matched styling for office celebrations, product launches, townhalls, festive bay decor, and hotel ballroom galas across Gurugram.</p>
+              <div class="card-actions">
+                <a href="contact.html" class="btn-card btn-book">Book Now</a>
+                <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20to%20inquire%20about%20Corporate%20Event%20decoration." target="_blank" rel="noopener noreferrer" class="btn-card btn-wa"><i class="fab fa-whatsapp"></i> Chat</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Bride to Be -->
+          <article class="service-card" id="bride-to-be">
+            <div class="card-media">
+              <img src="service-bride-to-be.webp" alt="Bride to Be bachelorette party decoration" />
+              <div class="card-icon-badge c-purple"><i class="fas fa-crown"></i></div>
+            </div>
+            <div class="card-body">
+              <h2>8. Bride to Be</h2>
+              <p class="card-desc">Chic and glamorous bachelorette room, terrace, and party lounge setups designed to celebrate the bride-to-be in unforgettable style.</p>
+              <div class="card-actions">
+                <a href="contact.html" class="btn-card btn-book">Book Now</a>
+                <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20to%20inquire%20about%20Bride%20to%20Be%20decoration." target="_blank" rel="noopener noreferrer" class="btn-card btn-wa"><i class="fab fa-whatsapp"></i> Chat</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. Groom to Be -->
+          <article class="service-card" id="groom-to-be">
+            <div class="card-media">
+              <img src="service-groom-to-be.webp" alt="Groom to Be bachelor party decoration" />
+              <div class="card-icon-badge c-orange"><i class="fas fa-user-tie"></i></div>
+            </div>
+            <div class="card-body">
+              <h2>9. Groom to Be</h2>
+              <p class="card-desc">Bold, classy bachelor party and celebration backdrops tailored for the groom-to-be and friends at homes, lounges, and private venues.</p>
+              <div class="card-actions">
+                <a href="contact.html" class="btn-card btn-book">Book Now</a>
+                <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20to%20inquire%20about%20Groom%20to%20Be%20decoration." target="_blank" rel="noopener noreferrer" class="btn-card btn-wa"><i class="fab fa-whatsapp"></i> Chat</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. First Night -->
+          <article class="service-card" id="first-night">
+            <div class="card-media">
+              <img src="service-first-night.webp" alt="First Night romantic bedroom canopy and rose petal decoration" />
+              <div class="card-icon-badge c-pink"><i class="fas fa-heart"></i></div>
+            </div>
+            <div class="card-body">
+              <h2>10. First Night</h2>
+              <p class="card-desc">Dreamy romantic room styling with glowing canopy drapes, soft warm lights, floral petals, and intimate celebration accents for newlyweds.</p>
+              <div class="card-actions">
+                <a href="contact.html" class="btn-card btn-book">Book Now</a>
+                <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20to%20inquire%20about%20First%20Night%20decoration." target="_blank" rel="noopener noreferrer" class="btn-card btn-wa"><i class="fab fa-whatsapp"></i> Chat</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="custom-banner">
+          <div>
+            <h2>Need a Custom Theme or Same-Day Setup in Gurugram?</h2>
+            <p>Share your venue photo or Pinterest idea with us on WhatsApp and get an instant custom quote within 10 minutes.</p>
+          </div>
+          <a href="https://wa.me/919540978472" target="_blank" rel="noopener noreferrer" class="btn-white">
+            <i class="fab fa-whatsapp" style="color:#25d366;font-size:1.2rem;"></i> Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>7 Star Balloon Decoration</h3>
+          <p>Providing the best balloon decoration services in Gurugram with vibrant 3D themes, timely setups, and unforgettable celebration backdrops.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="our-work.html">Our Work</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <p><i class="fas fa-location-dot"></i> Sector 18 Palam Vihar, Satguru Enclave, Gurugram, 122015</p>
+          <p style="margin-top:8px;"><i class="fas fa-phone"></i> <a href="tel:+919540978472">+91 9540978472</a></p>
+          <p style="margin-top:8px;"><i class="fas fa-envelope"></i> <a href="mailto:7stareventt@gmail.com">7stareventt@gmail.com</a></p>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-row">
+            <a href="https://wa.me/919540978472" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/7star_balloon_decoration?cnvx=ZHViaWxsb2VmczJy" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span id="yearSpan"></span> 7 Star Balloon Decoration, Gurugram. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <div class="svc-lightbox" id="svcLightbox" role="dialog" aria-modal="true" aria-labelledby="svcLbTitle">
+    <div class="svc-lb-dialog">
+      <button class="svc-lb-close" id="svcLbClose" aria-label="Close Full Image"><i class="fas fa-times"></i></button>
+      <button class="svc-lb-nav svc-lb-prev" id="svcLbPrev" aria-label="Previous Service"><i class="fas fa-chevron-left"></i></button>
+      <button class="svc-lb-nav svc-lb-next" id="svcLbNext" aria-label="Next Service"><i class="fas fa-chevron-right"></i></button>
+      <div class="svc-lb-media">
+        <img id="svcLbImg" src="" alt="" />
+      </div>
+      <div class="svc-lb-info">
+        <div>
+          <h3 id="svcLbTitle"></h3>
+          <p id="svcLbDesc"></p>
+        </div>
+        <a id="svcLbWa" href="https://wa.me/919540978472" target="_blank" rel="noopener noreferrer" style="background:#25d366;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:0.9rem;">
+          <i class="fab fa-whatsapp"></i> Book This Decor
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-actions">
+    <a href="tel:+919540978472" class="call-float" title="Call +91 9540978472" aria-label="Call Now +91 9540978472">
+      <i class="fas fa-phone"></i>
+      <span>Call Now</span>
+    </a>
+    <a href="https://wa.me/919540978472" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat with us on WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+      <span>Chat with us</span>
+    </a>
+  </div>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+
+    hamburgerBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburgerBtn.setAttribute('aria-expanded', open);
+      hamburgerBtn.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+        navLinks.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        hamburgerBtn.innerHTML = '<i class="fas fa-bars"></i>';
+      }
+    });
+
+    // Click any service card to zoom & show full image
+    const serviceCards = Array.from(document.querySelectorAll('.service-card'));
+    const svcLightbox = document.getElementById('svcLightbox');
+    const svcLbImg = document.getElementById('svcLbImg');
+    const svcLbTitle = document.getElementById('svcLbTitle');
+    const svcLbDesc = document.getElementById('svcLbDesc');
+    const svcLbWa = document.getElementById('svcLbWa');
+    let activeCardIdx = 0;
+
+    serviceCards.forEach((card, idx) => {
+      const media = card.querySelector('.card-media');
+      if (media) {
+        const hint = document.createElement('div');
+        hint.className = 'card-zoom-hint';
+        hint.innerHTML = '<i class="fas fa-expand"></i>';
+        media.appendChild(hint);
+      }
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.card-actions')) return;
+        openServiceZoom(idx);
+      });
+    });
+
+    function openServiceZoom(idx) {
+      activeCardIdx = idx;
+      const card = serviceCards[idx];
+      const img = card.querySelector('.card-media img');
+      const title = card.querySelector('h2').textContent;
+      const desc = card.querySelector('.card-desc').textContent;
+      const waBtn = card.querySelector('.btn-wa');
+      svcLbImg.src = img.src;
+      svcLbImg.alt = img.alt;
+      svcLbTitle.textContent = title;
+      svcLbDesc.textContent = desc;
+      svcLbWa.href = waBtn ? waBtn.href : 'https://wa.me/919540978472';
+      svcLightbox.classList.add('open');
+    }
+
+    function closeServiceZoom() {
+      svcLightbox.classList.remove('open');
+    }
+
+    document.getElementById('svcLbClose').addEventListener('click', closeServiceZoom);
+    svcLightbox.addEventListener('click', (e) => { if (e.target === svcLightbox) closeServiceZoom(); });
+    document.getElementById('svcLbPrev').addEventListener('click', () => {
+      openServiceZoom((activeCardIdx - 1 + serviceCards.length) % serviceCards.length);
+    });
+    document.getElementById('svcLbNext').addEventListener('click', () => {
+      openServiceZoom((activeCardIdx + 1) % serviceCards.length);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!svcLightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeServiceZoom();
+      if (e.key === 'ArrowLeft') document.getElementById('svcLbPrev').click();
+      if (e.key === 'ArrowRight') document.getElementById('svcLbNext').click();
+    });
+  </script>
+</body>
+</html>
