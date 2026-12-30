@@ -827,13 +827,17 @@
   </script>
   <script>
     document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
+      const a = e.target.closest('a[href^="tel:"], a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
       if (!a || typeof gtag !== 'function') return;
-      const isCall = a.getAttribute('href').startsWith('tel:');
-      gtag('event', isCall ? 'click_call' : 'click_whatsapp', {
-        event_category: 'engagement',
-        event_label: a.getAttribute('href'),
-        page_path: window.location.pathname
+      const rawHref = a.getAttribute('href') || '';
+      const isCall = rawHref.startsWith('tel:');
+      gtag('event', isCall ? 'click_call' : 'whatsapp_click', {
+        link_url: a.href || rawHref,
+        page_location: window.location.href,
+        page_title: document.title,
+        event_category: 'lead_generation',
+        event_label: isCall ? 'phone_call' : 'whatsapp_enquiry',
+        transport_type: 'beacon'
       });
     });
   </script>
