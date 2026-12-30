@@ -1084,9 +1084,9 @@
       .call-float, .whatsapp-float { padding: 11px 16px; font-size: 0.9rem; }
     }
 
-    /* Sticky Mobile Top Call Bar (Google Ads Call Optimization) */
+    /* Sticky Top Call Bar (Desktop & Mobile) */
     .mobile-call-bar {
-      display: none;
+      display: flex;
       position: fixed;
       top: 0;
       left: 0;
@@ -1103,12 +1103,13 @@
       justify-content: center;
       gap: 8px;
       box-shadow: 0 3px 12px rgba(29, 24, 54, 0.22);
+      transition: filter 0.2s ease;
     }
+    .mobile-call-bar:hover { filter: brightness(1.08); }
     .mobile-call-bar i { font-size: 0.95rem; }
+    body { padding-top: 42px; }
+    .site-header { top: 42px !important; }
     @media (max-width: 820px) {
-      .mobile-call-bar { display: flex; }
-      body { padding-top: 42px; }
-      .site-header { top: 42px !important; }
       .nav-links { top: 118px !important; }
     }
   </style>
