@@ -1276,7 +1276,7 @@
           <h3 id="lbTitle"></h3>
           <p id="lbDesc"></p>
         </div>
-        <a href="https://wa.me/919540978472" target="_blank" rel="noopener noreferrer" style="background:#25d366;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:0.9rem;">
+        <a id="lbWa" href="https://wa.me/919540978472" target="_blank" rel="noopener noreferrer" style="background:#25d366;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:0.9rem;">
           <i class="fab fa-whatsapp"></i> Book Similar Setup
         </a>
       </div>
@@ -1373,8 +1373,25 @@
     const reelToggleBtn = document.getElementById('reelToggleBtn');
     const lbTitle = document.getElementById('lbTitle');
     const lbDesc = document.getElementById('lbDesc');
+    const lbWa = document.getElementById('lbWa');
     const lbPrev = document.getElementById('lbPrev');
     const lbNext = document.getElementById('lbNext');
+
+    function buildWhatsAppSetupLink(title, rawMediaPath, kind) {
+      const cleanPath = (rawMediaPath || '').replace(/^(\.\.?\/)+/, '').replace(/^\/+/, '');
+      const mediaUrl = cleanPath
+        ? (/^https?:\/\//i.test(cleanPath) ? cleanPath : 'https://www.7starballoondecoration.in/' + encodeURI(cleanPath))
+        : '';
+      const label = kind === 'video' ? 'Video' : 'Photo';
+      const lines = [
+        'Hi 7 Star Balloon Decoration, I want to book a similar setup!',
+        '',
+        'Setup: ' + (title || 'Balloon Decoration'),
+      ];
+      if (mediaUrl) lines.push(label + ': ' + mediaUrl);
+      lines.push('', 'Event Date: ', 'Location (Gurugram Area/Sector): ');
+      return 'https://wa.me/919540978472?text=' + encodeURIComponent(lines.join('\n'));
+    }
 
     let currentVisibleCards = [];
     let currentIndex = 0;
@@ -1394,12 +1411,14 @@
       currentVisibleCards = cards.filter((c) => !c.classList.contains('hidden'));
       currentIndex = index;
       const card = currentVisibleCards[currentIndex];
+      const imgEl = card.querySelector('img');
       resetMedia();
-      lbImage.src = card.querySelector('img').src;
+      lbImage.src = imgEl.src;
       lbImage.alt = card.dataset.title;
       lbImage.style.display = 'block';
       lbTitle.textContent = card.dataset.title;
       lbDesc.textContent = card.dataset.desc;
+      lbWa.href = buildWhatsAppSetupLink(card.dataset.title, imgEl.getAttribute('src'), 'image');
       lbPrev.style.display = 'block';
       lbNext.style.display = 'block';
       lightbox.classList.add('open');
@@ -1410,6 +1429,7 @@
       resetMedia();
       lbTitle.textContent = card.dataset.title;
       lbDesc.textContent = card.dataset.desc;
+      lbWa.href = buildWhatsAppSetupLink(card.dataset.title, card.dataset.video || card.dataset.poster, 'video');
       lbPrev.style.display = 'none';
       lbNext.style.display = 'none';
 
@@ -1456,12 +1476,14 @@
         currentMode = 'image';
         currentVisibleCards = visible;
         currentIndex = visible.indexOf(card);
+        const imgEl = card.querySelector('img');
         resetMedia();
-        lbImage.src = card.querySelector('img').src;
+        lbImage.src = imgEl.src;
         lbImage.alt = card.dataset.title;
         lbImage.style.display = 'block';
         lbTitle.textContent = card.dataset.title;
         lbDesc.textContent = card.dataset.desc;
+        lbWa.href = buildWhatsAppSetupLink(card.dataset.title, imgEl.getAttribute('src'), 'image');
         lbPrev.style.display = 'block';
         lbNext.style.display = 'block';
         lightbox.classList.add('open');
@@ -1489,12 +1511,14 @@
       if (!currentVisibleCards.length) return;
       currentIndex = (idx + currentVisibleCards.length) % currentVisibleCards.length;
       const card = currentVisibleCards[currentIndex];
+      const imgEl = card.querySelector('img');
       resetMedia();
-      lbImage.src = card.querySelector('img').src;
+      lbImage.src = imgEl.src;
       lbImage.alt = card.dataset.title;
       lbImage.style.display = 'block';
       lbTitle.textContent = card.dataset.title;
       lbDesc.textContent = card.dataset.desc;
+      lbWa.href = buildWhatsAppSetupLink(card.dataset.title, imgEl.getAttribute('src'), 'image');
       lbPrev.style.display = 'block';
       lbNext.style.display = 'block';
       lightbox.classList.add('open');

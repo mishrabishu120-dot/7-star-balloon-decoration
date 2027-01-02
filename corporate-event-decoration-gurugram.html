@@ -494,7 +494,7 @@
       <img id="lbImg" src="" alt="" />
       <div class="lb-meta">
         <div><h3 id="lbTitle"></h3><p id="lbDesc" style="font-size:0.9rem;color:rgba(255,255,255,0.86);"></p></div>
-        <a href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20a%20similar%20corporate%20setup." target="_blank" rel="noopener noreferrer" class="btn-3d btn-wa" style="padding:10px 18px;font-size:0.9rem;"><i class="fab fa-whatsapp"></i> Request Similar</a>
+        <a id="lbWa" href="https://wa.me/919540978472?text=Hi%207%20Star%20Balloon%20Decoration%2C%20I%20want%20a%20similar%20corporate%20setup." target="_blank" rel="noopener noreferrer" class="btn-3d btn-wa" style="padding:10px 18px;font-size:0.9rem;"><i class="fab fa-whatsapp"></i> Request Similar</a>
       </div>
     </div>
   </div>
@@ -555,12 +555,30 @@
     });
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
+    const lbWa = document.getElementById('lbWa');
+
+    function buildWhatsAppSetupLink(title, rawMediaPath) {
+      const cleanPath = (rawMediaPath || '').replace(/^(\.\.?\/)+/, '').replace(/^\/+/, '');
+      const mediaUrl = cleanPath
+        ? (/^https?:\/\//i.test(cleanPath) ? cleanPath : 'https://www.7starballoondecoration.in/' + encodeURI(cleanPath))
+        : '';
+      const lines = [
+        'Hi 7 Star Balloon Decoration, I want to book a similar setup!',
+        '',
+        'Setup: ' + (title || 'Corporate Event Decoration'),
+      ];
+      if (mediaUrl) lines.push('Photo: ' + mediaUrl);
+      lines.push('', 'Event Date: ', 'Location (Gurugram Area/Sector): ');
+      return 'https://wa.me/919540978472?text=' + encodeURIComponent(lines.join('\n'));
+    }
+
     document.querySelectorAll('.photo-card').forEach(card => {
       card.addEventListener('click', () => {
         lbImg.src = card.dataset.src;
         lbImg.alt = card.dataset.title;
         document.getElementById('lbTitle').textContent = card.dataset.title;
         document.getElementById('lbDesc').textContent = card.dataset.desc;
+        lbWa.href = buildWhatsAppSetupLink(card.dataset.title, card.dataset.src);
         lb.classList.add('open');
       });
     });

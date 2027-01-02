@@ -906,18 +906,32 @@
       });
     });
 
+    function buildWhatsAppSetupLink(title, rawMediaPath) {
+      const cleanPath = (rawMediaPath || '').replace(/^(\.\.?\/)+/, '').replace(/^\/+/, '');
+      const mediaUrl = cleanPath
+        ? (/^https?:\/\//i.test(cleanPath) ? cleanPath : 'https://www.7starballoondecoration.in/' + encodeURI(cleanPath))
+        : '';
+      const lines = [
+        'Hi 7 Star Balloon Decoration, I want to book a similar setup!',
+        '',
+        'Service: ' + (title || 'Balloon Decoration'),
+      ];
+      if (mediaUrl) lines.push('Photo: ' + mediaUrl);
+      lines.push('', 'Event Date: ', 'Location (Gurugram Area/Sector): ');
+      return 'https://wa.me/919540978472?text=' + encodeURIComponent(lines.join('\n'));
+    }
+
     function openServiceZoom(idx) {
       activeCardIdx = idx;
       const card = serviceCards[idx];
       const img = card.querySelector('.card-media img');
       const title = card.querySelector('h2').textContent;
       const desc = card.querySelector('.card-desc').textContent;
-      const waBtn = card.querySelector('.btn-wa');
       svcLbImg.src = img.src;
       svcLbImg.alt = img.alt;
       svcLbTitle.textContent = title;
       svcLbDesc.textContent = desc;
-      svcLbWa.href = waBtn ? waBtn.href : 'https://wa.me/919540978472';
+      svcLbWa.href = buildWhatsAppSetupLink(title, img.getAttribute('src'));
       svcLightbox.classList.add('open');
     }
 
